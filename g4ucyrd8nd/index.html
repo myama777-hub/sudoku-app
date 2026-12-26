@@ -1,0 +1,2311 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1E3A8A">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="数独">
+<title>数独</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%231E3A8A'/%3E%3Crect x='24' y='24' width='144' height='144' rx='10' fill='%23F6F5F0' stroke='%23FFFFFF' stroke-width='4'/%3E%3Cpath d='M72 24v144M120 24v144M24 72h144M24 120h144' stroke='%231E3A8A' stroke-width='5'/%3E%3Ctext x='48' y='58' text-anchor='middle' font-family='sans-serif' font-size='32' font-weight='bold' fill='%231E3A8A'%3E9%3C/text%3E%3Ctext x='96' y='106' text-anchor='middle' font-family='sans-serif' font-size='32' font-weight='bold' fill='%231D4ED8'%3E5%3C/text%3E%3Ctext x='144' y='154' text-anchor='middle' font-family='sans-serif' font-size='32' font-weight='bold' fill='%231E3A8A'%3E1%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%231E3A8A'/%3E%3Crect x='24' y='24' width='144' height='144' rx='10' fill='%23F6F5F0'/%3E%3Cpath d='M72 24v144M120 24v144M24 72h144M24 120h144' stroke='%231E3A8A' stroke-width='5'/%3E%3Ctext x='48' y='58' text-anchor='middle' font-family='sans-serif' font-size='32' font-weight='bold' fill='%231E3A8A'%3E9%3C/text%3E%3Ctext x='96' y='106' text-anchor='middle' font-family='sans-serif' font-size='32' font-weight='bold' fill='%231D4ED8'%3E5%3C/text%3E%3Ctext x='144' y='154' text-anchor='middle' font-family='sans-serif' font-size='32' font-weight='bold' fill='%231E3A8A'%3E1%3C/text%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22%E6%95%B0%E7%8B%AC%22%2C%22short_name%22%3A%22%E6%95%B0%E7%8B%AC%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23F6F5F0%22%2C%22theme_color%22%3A%22%231E3A8A%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520192%2520192%27%253E%253Crect%2520width%3D%27192%27%2520height%3D%27192%27%2520rx%3D%2736%27%2520fill%3D%27%25231E3A8A%27%2F%253E%253Crect%2520x%3D%2724%27%2520y%3D%2724%27%2520width%3D%27144%27%2520height%3D%27144%27%2520rx%3D%2710%27%2520fill%3D%27%2523F6F5F0%27%2F%253E%253Cpath%2520d%3D%27M72%252024v144M120%252024v144M24%252072h144M24%2520120h144%27%2520stroke%3D%27%25231E3A8A%27%2520stroke-width%3D%275%27%2F%253E%253Ctext%2520x%3D%2748%27%2520y%3D%2758%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27sans-serif%27%2520font-size%3D%2732%27%2520font-weight%3D%27bold%27%2520fill%3D%27%25231E3A8A%27%253E9%253C%2Ftext%253E%253Ctext%2520x%3D%2796%27%2520y%3D%27106%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27sans-serif%27%2520font-size%3D%2732%27%2520font-weight%3D%27bold%27%2520fill%3D%27%25231D4ED8%27%253E5%253C%2Ftext%253E%253Ctext%2520x%3D%27144%27%2520y%3D%27154%27%2520text-anchor%3D%27middle%27%2520font-family%3D%27sans-serif%27%2520font-size%3D%2732%27%2520font-weight%3D%27bold%27%2520fill%3D%27%25231E3A8A%27%253E1%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
+<style>
+  :root {
+    --bg: #F6F5F0;
+    --surface: #FFFFFF;
+    --navy: #1E3A8A;
+    --navy-dark: #172554;
+    --accent: #1D4ED8;
+    --accent-soft: #E0E7FF;
+    --ink: #1E293B;
+    --ink-muted: #475569;
+    --border: #CBD5E1;
+    --border-grid: #94A3B8;
+    --sel-cell: #BFDBFE;
+    --sel-peer: #EFF6FF;
+    --sel-same: #DBEAFE;
+    --err: #B91C1C;
+    --err-bg: #FEE2E2;
+    --ok: #166534;
+    --ok-bg: #DCFCE7;
+    --warn: #92400E;
+    --warn-bg: #FEF3C7;
+    --pill-bg: #EEF2F7;
+    --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    --radius: 12px;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", "Yu Gothic UI", "Meiryo", sans-serif;
+    touch-action: manipulation;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  body {
+    display: flex;
+    justify-content: center;
+    padding: max(6px, env(safe-area-inset-top)) 8px max(8px, env(safe-area-inset-bottom));
+  }
+
+  .app {
+    width: 100%;
+    max-width: 480px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .error-banner {
+    display: none;
+    background: var(--err-bg);
+    color: var(--err);
+    border: 1px solid #FCA5A5;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    word-break: break-word;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .error-banner.show { display: block; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 8px 10px;
+    box-shadow: var(--shadow);
+  }
+
+  /* Header Card */
+  .header-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+  .title {
+    margin: 0;
+    font-size: clamp(20px, 5.4vw, 24px);
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+  }
+  .level-badge {
+    background: var(--pill-bg);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 3px 8px;
+    font-size: clamp(12px, 3.3vw, 13.5px);
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .stats-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
+    flex-wrap: nowrap;
+  }
+  .stat-pill {
+    background: var(--pill-bg);
+    color: var(--ink);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 3px 7px;
+    font-size: clamp(11.5px, 3vw, 13px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .save-pill {
+    margin-left: auto;
+    border-radius: 7px;
+    padding: 3px 8px;
+    font-size: clamp(11px, 2.9vw, 12.5px);
+    font-weight: 700;
+    border: 1px solid transparent;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+    line-height: 1.3;
+  }
+  .save-pill.ok {
+    background: var(--ok-bg);
+    color: var(--ok);
+    border-color: #86EFAC;
+  }
+  .save-pill.fail {
+    background: var(--err-bg);
+    color: var(--err);
+    border-color: #FCA5A5;
+  }
+  .save-pill.checking {
+    background: var(--warn-bg);
+    color: var(--warn);
+    border-color: #FCD34D;
+  }
+
+  .save-meta {
+    margin-top: 4px;
+    padding: 3px 6px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    font-size: clamp(10.5px, 2.7vw, 11.5px);
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+  .save-meta span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .controls-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-top: 6px;
+  }
+  .controls-row2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5px;
+    margin-top: 5px;
+  }
+
+  button.ctrl-btn {
+    appearance: none;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 6px 4px;
+    font-size: clamp(11.5px, 3vw, 13.5px);
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.12s, border-color 0.12s, transform 0.08s;
+    white-space: nowrap;
+  }
+  button.ctrl-btn:active { transform: scale(0.97); }
+  button.ctrl-btn.primary {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  button.ctrl-btn.active {
+    border-color: var(--accent);
+    color: var(--navy);
+    background: #F0F5FF;
+  }
+
+  /* Board */
+  .board-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--surface);
+    border: 2.5px solid var(--ink);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .board-grid {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    grid-template-rows: repeat(9, 1fr);
+    width: 100%;
+    height: 100%;
+  }
+
+  .cell {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--border-grid);
+    border-bottom: 1px solid var(--border-grid);
+    font-size: clamp(20px, 6.2vw, 29px);
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    background: #FFFFFF;
+    color: var(--accent);
+    transition: background-color 0.08s;
+    overflow: hidden;
+  }
+  .cell[data-col="2"], .cell[data-col="5"] {
+    border-right: 2.2px solid var(--ink);
+  }
+  .cell[data-col="8"] {
+    border-right: none;
+  }
+  .cell[data-row="2"], .cell[data-row="5"] {
+    border-bottom: 2.2px solid var(--ink);
+  }
+  .cell[data-row="8"] {
+    border-bottom: none;
+  }
+
+  .cell.peer { background: var(--sel-peer); }
+  .cell.same { background: var(--sel-same); }
+  .cell.selected { background: var(--sel-cell); }
+
+  .cell.given {
+    color: #0F172A;
+    font-weight: 800;
+  }
+  .cell.user {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .cell.hinted {
+    color: #0F766E;
+    font-weight: 800;
+  }
+  .cell.error {
+    color: var(--err);
+    background: var(--err-bg);
+  }
+  .cell.selected.error {
+    background: #FECACA;
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    width: 100%;
+    height: 100%;
+    padding: 1px;
+    pointer-events: none;
+  }
+  .note-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(8.5px, 2.3vw, 11px);
+    font-weight: 700;
+    color: var(--ink-muted);
+    line-height: 1;
+  }
+  .note-num.highlight {
+    color: var(--navy);
+    font-weight: 900;
+  }
+
+  .board-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(246, 245, 240, 0.96);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    z-index: 5;
+    padding: 16px;
+    text-align: center;
+  }
+  .board-overlay.show { display: flex; }
+  .overlay-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .overlay-sub {
+    font-size: 13px;
+    color: var(--ink-muted);
+  }
+  .spinner {
+    width: 28px;
+    height: 28px;
+    border: 3.5px solid #CBD5E1;
+    border-top-color: var(--navy);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Actions Row */
+  .actions-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+  button.act-btn {
+    appearance: none;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 6px 4px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: clamp(12.5px, 3.2vw, 14px);
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+    transition: background-color 0.12s, border-color 0.12s, transform 0.08s;
+  }
+  button.act-btn:active { transform: scale(0.96); }
+  button.act-btn:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  button.act-btn.on {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--navy);
+  }
+  button.act-btn svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .act-sub {
+    font-size: clamp(10.5px, 2.7vw, 11.5px);
+    font-weight: 700;
+    color: var(--ink-muted);
+    line-height: 1.1;
+  }
+  button.act-btn.on .act-sub {
+    color: var(--navy);
+  }
+
+  /* Keypad */
+  .keypad-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 5px;
+    box-shadow: var(--shadow);
+  }
+  .keypad-row {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    gap: 3px;
+  }
+  button.key-btn {
+    appearance: none;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 9px;
+    padding: 5px 1px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background-color 0.1s, border-color 0.1s, transform 0.08s;
+  }
+  button.key-btn:active {
+    background: var(--accent-soft);
+    transform: scale(0.95);
+  }
+  button.key-btn.active-num {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  button.key-btn.done {
+    background: #F1F5F9;
+    border-color: #E2E8F0;
+    opacity: 0.55;
+  }
+  .key-digit {
+    font-size: clamp(19px, 5.2vw, 24px);
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1.05;
+  }
+  button.key-btn.done .key-digit {
+    color: #64748B;
+  }
+  .key-rem {
+    font-size: clamp(9.5px, 2.4vw, 11px);
+    font-weight: 700;
+    color: var(--ink-muted);
+    line-height: 1;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    z-index: 40;
+  }
+  .modal-backdrop.show { display: flex; }
+  .modal {
+    width: 100%;
+    max-width: 440px;
+    max-height: 88dvh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.22);
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  .modal h2 {
+    margin: 0 0 10px;
+    font-size: 18px;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .modal p, .modal li {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .modal ul {
+    padding-left: 18px;
+    margin: 6px 0 12px;
+  }
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .modal-btn {
+    appearance: none;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 9px;
+    padding: 8px 14px;
+    font-size: 13.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+  }
+  .modal-btn.primary {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: #FFFFFF;
+  }
+  .modal-btn.danger {
+    background: var(--err-bg);
+    border-color: #FCA5A5;
+    color: var(--err);
+  }
+
+  /* Level List */
+  .level-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .level-item {
+    border: 1.5px solid var(--border);
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 8px 9px;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.12s, background-color 0.12s;
+  }
+  .level-item:active { transform: scale(0.98); }
+  .level-item.current {
+    border-color: var(--navy);
+    background: #EFF6FF;
+  }
+  .level-item-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+  }
+  .level-item-sub {
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Storage Diagnostic Table */
+  .diag-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 6px;
+  }
+  .diag-table th, .diag-table td {
+    border: 1px solid #E2E8F0;
+    padding: 6px 8px;
+    text-align: left;
+    vertical-align: top;
+    word-break: break-all;
+  }
+  .diag-table th {
+    background: #F8FAFC;
+    color: var(--ink-muted);
+    width: 36%;
+    font-weight: 700;
+  }
+  .diag-note {
+    margin-top: 8px;
+    padding: 7px 9px;
+    background: #F8FAFC;
+    border-radius: 8px;
+    border: 1px solid #E2E8F0;
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  /* Clear Modal */
+  .clear-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .clear-stat-box {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 8px 4px;
+    text-align: center;
+  }
+  .clear-stat-label {
+    font-size: 11px;
+    color: var(--ink-muted);
+    font-weight: 700;
+  }
+  .clear-stat-val {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--navy);
+    margin-top: 2px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 60;
+  }
+
+  /* Small screens fine tuning */
+  @media (max-height: 670px) {
+    body { padding-top: 4px; padding-bottom: 4px; }
+    .app { gap: 4px; }
+    .card { padding: 6px 8px; }
+    button.ctrl-btn { padding: 4px 3px; }
+    button.act-btn { padding: 4px 3px; }
+    button.key-btn { padding: 3px 1px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+
+<div class="app">
+  <div id="errorBanner" class="error-banner" role="alert"></div>
+
+  <header class="card">
+    <div class="header-top">
+      <h1 class="title">数独</h1>
+      <div id="levelBadge" class="level-badge">Lv.1 入門 空き30 / 初期51</div>
+    </div>
+
+    <div class="stats-row">
+      <div id="timerPill" class="stat-pill">経過時間 00:00</div>
+      <div id="mistakePill" class="stat-pill">誤り 0</div>
+      <button id="saveStatusBtn" class="save-pill checking" type="button" title="保存状態の詳細を表示">保存：確認中</button>
+    </div>
+
+    <div id="saveMetaRow" class="save-meta" role="button" tabindex="0" aria-label="保存状態の詳細を表示">
+      <span id="prevSuspendedText">前回中断：確認中</span>
+      <span id="latestSavedText">保存済：--:--:--</span>
+    </div>
+
+    <div class="controls-grid">
+      <button id="btnLevel" class="ctrl-btn primary" type="button">難易度選択</button>
+      <button id="btnNew" class="ctrl-btn" type="button">新規開始</button>
+      <button id="btnPause" class="ctrl-btn" type="button">一時停止</button>
+      <button id="btnErrorToggle" class="ctrl-btn active" type="button">誤り表示：ON</button>
+    </div>
+    <div class="controls-row2">
+      <button id="btnSoundToggle" class="ctrl-btn" type="button">効果音：OFF</button>
+      <button id="btnHelp" class="ctrl-btn" type="button">遊び方</button>
+    </div>
+  </header>
+
+  <main class="board-wrap" aria-label="数独盤面">
+    <div id="boardGrid" class="board-grid" role="grid"></div>
+    <div id="pauseOverlay" class="board-overlay">
+      <div class="overlay-title">一時停止中</div>
+      <div id="pauseSavedSub" class="overlay-sub">現在の盤面を保存しました。</div>
+      <button id="btnResume" class="modal-btn primary" type="button">再開する</button>
+    </div>
+    <div id="genOverlay" class="board-overlay">
+      <div class="spinner"></div>
+      <div class="overlay-title">盤面を作成中…</div>
+      <div id="genOverlaySub" class="overlay-sub">一意解を確認しています。</div>
+    </div>
+  </main>
+
+  <section class="actions-row" aria-label="操作ボタン">
+    <button id="btnUndo" class="act-btn" type="button">
+      <svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/></svg>
+      <span>戻す</span>
+    </button>
+    <button id="btnErase" class="act-btn" type="button">
+      <svg viewBox="0 0 24 24"><path d="M20 20H7L3 16c-.8-.8-.8-2 0-2.8L13.4 2.8c.8-.8 2-.8 2.8 0L21 7.6c.8.8.8 2 0 2.8L11 20"/></svg>
+      <span>消去</span>
+    </button>
+    <button id="btnMemo" class="act-btn" type="button">
+      <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>メモ</span>
+      <span id="memoSub" class="act-sub">OFF</span>
+    </button>
+    <button id="btnHint" class="act-btn" type="button">
+      <svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.09 14c.18-.98.65-1.74 1.41-2.5A4.65 4.65 0 0 0 18 8 6 6 0 0 0 6 8c0 1 .23 2.23 1.5 3.5A4.61 4.61 0 0 1 8.91 14"/></svg>
+      <span>ヒント</span>
+      <span id="hintSub" class="act-sub">0回</span>
+    </button>
+  </section>
+
+  <section class="keypad-card" aria-label="数字キー">
+    <div id="keypadRow" class="keypad-row"></div>
+  </section>
+</div>
+
+<!-- Level Modal -->
+<div id="levelModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="levelModalTitle">
+  <div class="modal">
+    <h2 id="levelModalTitle">難易度選択</h2>
+    <p style="margin:0 0 8px;color:var(--ink-muted);font-size:12.5px;">選ぶと新しい盤面を作成します。高難易度では一意解の確保状況により目標と実際の空きマス数が若干前後する場合があります。</p>
+    <div id="levelList" class="level-list"></div>
+    <div class="modal-actions">
+      <button id="btnCloseLevel" class="modal-btn" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- Help Modal -->
+<div id="helpModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="helpModalTitle">
+  <div class="modal">
+    <h2 id="helpModalTitle">遊び方</h2>
+    <ul>
+      <li>縦9列・横9行・3×3の太枠のそれぞれに、1〜9の数字を重複せずに入れてください。</li>
+      <li>マスを押して選び、下の数字キーを押すと入力できます。</li>
+      <li><strong>メモ</strong>をONにすると、各マスの候補数字を小さく書き留められます（確定数字を入れると、同じ列・行・枠の候補から自動削除されます）。</li>
+      <li><strong>誤り表示</strong>をONにすると、正解と異なる数字が赤く表示されます。</li>
+      <li><strong>保存の確認</strong>：「保存：有効」または下部の日時行を押すと、保存領域（localStorage）の診断結果や前回中断日時を確認できます。</li>
+    </ul>
+    <div class="modal-actions">
+      <button id="btnCloseHelp" class="modal-btn primary" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal (replaces window.confirm) -->
+<div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal">
+    <h2 id="confirmTitle">確認</h2>
+    <p id="confirmMessage"></p>
+    <div class="modal-actions">
+      <button id="btnConfirmCancel" class="modal-btn" type="button">中止</button>
+      <button id="btnConfirmOk" class="modal-btn primary" type="button">実行</button>
+    </div>
+  </div>
+</div>
+
+<!-- Clear Modal -->
+<div id="clearModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
+  <div class="modal">
+    <h2 id="clearTitle">完成しました</h2>
+    <p id="clearSub" style="margin:0;color:var(--ink-muted);"></p>
+    <div class="clear-stats">
+      <div class="clear-stat-box">
+        <div class="clear-stat-label">経過時間</div>
+        <div id="clearTime" class="clear-stat-val">00:00</div>
+      </div>
+      <div class="clear-stat-box">
+        <div class="clear-stat-label">誤り</div>
+        <div id="clearMistakes" class="clear-stat-val">0</div>
+      </div>
+      <div class="clear-stat-box">
+        <div class="clear-stat-label">ヒント</div>
+        <div id="clearHints" class="clear-stat-val">0回</div>
+      </div>
+    </div>
+    <p id="clearBestNote" style="margin:4px 0 0;font-weight:700;color:var(--ok);font-size:13px;"></p>
+    <div class="modal-actions">
+      <button id="btnClearLevel" class="modal-btn" type="button">難易度選択</button>
+      <button id="btnClearNew" class="modal-btn primary" type="button">同じ難易度で新規開始</button>
+    </div>
+  </div>
+</div>
+
+<!-- Storage Diagnostic Modal -->
+<div id="diagModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="diagTitle">
+  <div class="modal">
+    <h2 id="diagTitle">保存状態の詳細</h2>
+    <table class="diag-table">
+      <tbody>
+        <tr><th>保存領域の判定</th><td id="diagAvailable">-</td></tr>
+        <tr><th>エラー詳細</th><td id="diagError">なし</td></tr>
+        <tr><th>前回中断日時</th><td id="diagPrev">-</td></tr>
+        <tr><th>今回の最終保存</th><td id="diagLatest">-</td></tr>
+        <tr><th>配信オリジン</th><td id="diagOrigin">-</td></tr>
+        <tr><th>読み書きテスト</th><td id="diagTest">-</td></tr>
+      </tbody>
+    </table>
+    <div class="diag-note">
+      前回中断日時は「この画面を開いた時点」で保存領域から読み込まれた日時を保持しています。ページを一度閉じて開き直したときに直前の時刻が表示されていれば、端末への保存は正常に働いています。
+    </div>
+    <div class="modal-actions">
+      <button id="btnDiagTest" class="modal-btn" type="button">保存テスト</button>
+      <button id="btnDiagClear" class="modal-btn danger" type="button">保存データ消去</button>
+      <button id="btnCloseDiag" class="modal-btn primary" type="button">閉じる</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+
+  /* ---------- Global Error Guard ---------- */
+  function showErrorBanner(msg) {
+    try {
+      var banner = document.getElementById('errorBanner');
+      if (!banner) return;
+      banner.textContent = '処理エラー: ' + msg;
+      banner.classList.add('show');
+    } catch (e) { /* ignore */ }
+  }
+
+  window.addEventListener('error', function(ev) {
+    var detail = (ev && ev.message) ? ev.message : '不明なエラー';
+    if (ev && ev.lineno) detail += ' (行 ' + ev.lineno + ')';
+    showErrorBanner(detail);
+  });
+
+  window.addEventListener('unhandledrejection', function(ev) {
+    var r = ev && ev.reason;
+    var detail = r ? (r.message || String(r)) : '非同期エラー';
+    showErrorBanner(detail);
+  });
+
+  /* ---------- Safe Storage Wrapper (try / catch + memory fallback) ---------- */
+  var STORAGE_KEYS = {
+    state: 'sudoku_jp_state_v2',
+    stats: 'sudoku_jp_stats_v2',
+    settings: 'sudoku_jp_settings_v2',
+    probe: '__sudoku_jp_probe__'
+  };
+
+  var SafeStorage = (function() {
+    var backing = null;
+    var memoryStore = Object.create(null);
+    var available = false;
+    var lastError = '';
+
+    function probe() {
+      lastError = '';
+      try {
+        var ls = window.localStorage;
+        if (!ls) {
+          available = false;
+          lastError = 'localStorageオブジェクトが存在しません';
+          backing = null;
+          return false;
+        }
+        var token = 'ok_' + Date.now();
+        ls.setItem(STORAGE_KEYS.probe, token);
+        var back = ls.getItem(STORAGE_KEYS.probe);
+        ls.removeItem(STORAGE_KEYS.probe);
+        if (back === token) {
+          backing = ls;
+          available = true;
+          return true;
+        } else {
+          backing = null;
+          available = false;
+          lastError = '書き込み値と読み込み値が一致しません';
+          return false;
+        }
+      } catch (err) {
+        backing = null;
+        available = false;
+        lastError = formatErr(err);
+        return false;
+      }
+    }
+
+    function formatErr(err) {
+      if (!err) return '不明なエラー';
+      var name = err.name ? err.name + ': ' : '';
+      return name + (err.message || String(err));
+    }
+
+    function getItem(key) {
+      if (available && backing) {
+        try {
+          return backing.getItem(key);
+        } catch (err) {
+          available = false;
+          lastError = formatErr(err);
+        }
+      }
+      return Object.prototype.hasOwnProperty.call(memoryStore, key) ? memoryStore[key] : null;
+    }
+
+    function setItem(key, val) {
+      var str = String(val);
+      memoryStore[key] = str;
+      if (available && backing) {
+        try {
+          backing.setItem(key, str);
+          return true;
+        } catch (err) {
+          available = false;
+          lastError = formatErr(err);
+          return false;
+        }
+      }
+      return false;
+    }
+
+    function removeItem(key) {
+      delete memoryStore[key];
+      if (available && backing) {
+        try {
+          backing.removeItem(key);
+          return true;
+        } catch (err) {
+          available = false;
+          lastError = formatErr(err);
+          return false;
+        }
+      }
+      return false;
+    }
+
+    probe();
+
+    return {
+      isAvailable: function() { return available; },
+      getLastError: function() { return lastError; },
+      reprobe: probe,
+      getItem: getItem,
+      setItem: setItem,
+      removeItem: removeItem
+    };
+  })();
+
+  /* ---------- Difficulty Config (10 levels) ---------- */
+  var LEVELS = [
+    { lv: 1,  name: '入門', targetEmpty: 30, budgetMs: 350 },
+    { lv: 2,  name: '初歩', targetEmpty: 35, budgetMs: 400 },
+    { lv: 3,  name: '初級', targetEmpty: 40, budgetMs: 450 },
+    { lv: 4,  name: '基礎', targetEmpty: 44, budgetMs: 550 },
+    { lv: 5,  name: '中級', targetEmpty: 47, budgetMs: 650 },
+    { lv: 6,  name: '応用', targetEmpty: 50, budgetMs: 800 },
+    { lv: 7,  name: '上級', targetEmpty: 53, budgetMs: 1000 },
+    { lv: 8,  name: '難問', targetEmpty: 56, budgetMs: 1300 },
+    { lv: 9,  name: '達人', targetEmpty: 58, budgetMs: 1700 },
+    { lv: 10, name: '極限', targetEmpty: 60, budgetMs: 2200 }
+  ];
+
+  function getLevelCfg(lv) {
+    for (var i = 0; i < LEVELS.length; i++) {
+      if (LEVELS[i].lv === lv) return LEVELS[i];
+    }
+    return LEVELS[0];
+  }
+
+  /* ---------- Fallback Puzzle (verified unique, Lv.1) ---------- */
+  var FALLBACK_SOLUTION = [
+    5,3,4,6,7,8,9,1,2,
+    6,7,2,1,9,5,3,4,8,
+    1,9,8,3,4,2,5,6,7,
+    8,5,9,7,6,1,4,2,3,
+    4,2,6,8,5,3,7,9,1,
+    7,1,3,9,2,4,8,5,6,
+    9,6,1,5,3,7,2,8,4,
+    2,8,7,4,1,9,6,3,5,
+    3,4,5,2,8,6,1,7,9
+  ];
+  var FALLBACK_GIVENS = [
+    5,3,0,6,7,8,9,0,2,
+    6,0,2,1,9,5,0,4,8,
+    1,9,8,0,4,2,5,6,0,
+    8,5,0,7,6,1,4,2,3,
+    4,2,6,0,5,0,7,9,1,
+    7,1,3,9,2,4,0,5,6,
+    0,6,1,5,3,7,2,8,4,
+    2,8,0,4,1,9,6,3,5,
+    3,4,5,2,0,6,1,0,9
+  ];
+
+  /* ---------- Formatting Helpers ---------- */
+  function pad2(n) {
+    return (n < 10 ? '0' : '') + n;
+  }
+
+  function formatDuration(sec) {
+    var s = Math.max(0, Math.floor(sec || 0));
+    var h = Math.floor(s / 3600);
+    var m = Math.floor((s % 3600) / 60);
+    var r = s % 60;
+    if (h > 0) return pad2(h) + ':' + pad2(m) + ':' + pad2(r);
+    return pad2(m) + ':' + pad2(r);
+  }
+
+  function formatDateTime(ts) {
+    if (!ts || !isFinite(ts)) return '-';
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return '-';
+    return d.getFullYear() + '/' + pad2(d.getMonth() + 1) + '/' + pad2(d.getDate()) +
+      ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+
+  function formatShortTime(ts) {
+    if (!ts || !isFinite(ts)) return '--:--:--';
+    var d = new Date(ts);
+    if (isNaN(d.getTime())) return '--:--:--';
+    return pad2(d.getHours()) + ':' + pad2(d.getMinutes()) + ':' + pad2(d.getSeconds());
+  }
+
+  /* ---------- Bitmask + MRV Solver & Generator ---------- */
+  var BOX_OF = new Uint8Array(81);
+  var ROW_OF = new Uint8Array(81);
+  var COL_OF = new Uint8Array(81);
+  for (var idx0 = 0; idx0 < 81; idx0++) {
+    var rr = Math.floor(idx0 / 9);
+    var cc = idx0 % 9;
+    ROW_OF[idx0] = rr;
+    COL_OF[idx0] = cc;
+    BOX_OF[idx0] = Math.floor(rr / 3) * 3 + Math.floor(cc / 3);
+  }
+
+  var POPCOUNT = new Uint8Array(512);
+  for (var m0 = 0; m0 < 512; m0++) {
+    var cnt = 0, x0 = m0;
+    while (x0) { x0 &= x0 - 1; cnt++; }
+    POPCOUNT[m0] = cnt;
+  }
+
+  var FULL_MASK = 0x1FF;
+
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = arr[i];
+      arr[i] = arr[j];
+      arr[j] = tmp;
+    }
+    return arr;
+  }
+
+  function generateSolvedGrid() {
+    var grid = new Uint8Array(81);
+    var rowM = new Uint16Array(9);
+    var colM = new Uint16Array(9);
+    var boxM = new Uint16Array(9);
+    var digitsBase = [1,2,3,4,5,6,7,8,9];
+
+    function dfs() {
+      var bestIdx = -1;
+      var bestCount = 10;
+      var bestMask = 0;
+      for (var i = 0; i < 81; i++) {
+        if (grid[i] !== 0) continue;
+        var used = rowM[ROW_OF[i]] | colM[COL_OF[i]] | boxM[BOX_OF[i]];
+        var avail = FULL_MASK & ~used;
+        var c = POPCOUNT[avail];
+        if (c === 0) return false;
+        if (c < bestCount) {
+          bestCount = c;
+          bestIdx = i;
+          bestMask = avail;
+          if (c === 1) break;
+        }
+      }
+      if (bestIdx === -1) return true;
+
+      var r = ROW_OF[bestIdx];
+      var col = COL_OF[bestIdx];
+      var b = BOX_OF[bestIdx];
+      var candidates = [];
+      for (var d = 1; d <= 9; d++) {
+        if (bestMask & (1 << (d - 1))) candidates.push(d);
+      }
+      shuffle(candidates);
+
+      for (var k = 0; k < candidates.length; k++) {
+        var val = candidates[k];
+        var bit = 1 << (val - 1);
+        grid[bestIdx] = val;
+        rowM[r] |= bit;
+        colM[col] |= bit;
+        boxM[b] |= bit;
+        if (dfs()) return true;
+        grid[bestIdx] = 0;
+        rowM[r] &= ~bit;
+        colM[col] &= ~bit;
+        boxM[b] &= ~bit;
+      }
+      return false;
+    }
+
+    // Seed first row randomly for speed
+    var first = shuffle(digitsBase.slice());
+    for (var c = 0; c < 9; c++) {
+      var v = first[c];
+      var bit = 1 << (v - 1);
+      grid[c] = v;
+      rowM[0] |= bit;
+      colM[c] |= bit;
+      boxM[BOX_OF[c]] |= bit;
+    }
+    dfs();
+    return Array.from(grid);
+  }
+
+  function countSolutionsLimit2(puzzle, nodeLimit) {
+    var grid = new Uint8Array(puzzle);
+    var rowM = new Uint16Array(9);
+    var colM = new Uint16Array(9);
+    var boxM = new Uint16Array(9);
+    for (var i = 0; i < 81; i++) {
+      var v = grid[i];
+      if (v !== 0) {
+        var bit = 1 << (v - 1);
+        var r = ROW_OF[i], c = COL_OF[i], b = BOX_OF[i];
+        if ((rowM[r] & bit) || (colM[c] & bit) || (boxM[b] & bit)) return 0;
+        rowM[r] |= bit;
+        colM[c] |= bit;
+        boxM[b] |= bit;
+      }
+    }
+
+    var solutions = 0;
+    var nodes = 0;
+    var aborted = false;
+
+    function search() {
+      if (aborted || solutions >= 2) return;
+      nodes++;
+      if (nodeLimit && nodes > nodeLimit) {
+        aborted = true;
+        return;
+      }
+
+      var bestIdx = -1;
+      var bestCount = 10;
+      var bestMask = 0;
+      for (var i = 0; i < 81; i++) {
+        if (grid[i] !== 0) continue;
+        var avail = FULL_MASK & ~(rowM[ROW_OF[i]] | colM[COL_OF[i]] | boxM[BOX_OF[i]]);
+        var cnt = POPCOUNT[avail];
+        if (cnt === 0) return;
+        if (cnt < bestCount) {
+          bestCount = cnt;
+          bestIdx = i;
+          bestMask = avail;
+          if (cnt === 1) break;
+        }
+      }
+      if (bestIdx === -1) {
+        solutions++;
+        return;
+      }
+
+      var r = ROW_OF[bestIdx];
+      var c = COL_OF[bestIdx];
+      var b = BOX_OF[bestIdx];
+      var m = bestMask;
+      while (m) {
+        var bit = m & -m;
+        m ^= bit;
+        var val = 1;
+        var t = bit;
+        while ((t >>= 1) !== 0) val++;
+        grid[bestIdx] = val;
+        rowM[r] |= bit;
+        colM[c] |= bit;
+        boxM[b] |= bit;
+        search();
+        grid[bestIdx] = 0;
+        rowM[r] &= ~bit;
+        colM[c] &= ~bit;
+        boxM[b] &= ~bit;
+        if (aborted || solutions >= 2) return;
+      }
+    }
+
+    search();
+    if (aborted) return -1;
+    return solutions;
+  }
+
+  function buildPuzzleAttempt(targetEmpty, deadlineMs) {
+    var solution = generateSolvedGrid();
+    var puzzle = solution.slice();
+    var emptyCount = 0;
+
+    // Pair positions for slight symmetry up to moderate levels; random for highest levels
+    var indices = [];
+    for (var i = 0; i < 81; i++) indices.push(i);
+    shuffle(indices);
+
+    var useSymmetry = targetEmpty <= 52;
+    var tried = new Uint8Array(81);
+
+    for (var k = 0; k < 81; k++) {
+      if (emptyCount >= targetEmpty) break;
+      if (Date.now() > deadlineMs) break;
+
+      var idx = indices[k];
+      if (tried[idx] || puzzle[idx] === 0) continue;
+
+      if (useSymmetry && idx !== 40 && emptyCount + 2 <= targetEmpty) {
+        var sym = 80 - idx;
+        if (!tried[sym] && puzzle[sym] !== 0) {
+          var v1 = puzzle[idx], v2 = puzzle[sym];
+          puzzle[idx] = 0;
+          puzzle[sym] = 0;
+          tried[idx] = 1;
+          tried[sym] = 1;
+          var res2 = countSolutionsLimit2(puzzle, 25000);
+          if (res2 === 1) {
+            emptyCount += 2;
+            continue;
+          } else {
+            puzzle[idx] = v1;
+            puzzle[sym] = v2;
+            // Try single removal below
+            if (Date.now() > deadlineMs) break;
+            puzzle[idx] = 0;
+            var res1s = countSolutionsLimit2(puzzle, 25000);
+            if (res1s === 1) {
+              emptyCount += 1;
+            } else {
+              puzzle[idx] = v1;
+            }
+            continue;
+          }
+        }
+      }
+
+      var saved = puzzle[idx];
+      puzzle[idx] = 0;
+      tried[idx] = 1;
+      var res = countSolutionsLimit2(puzzle, 25000);
+      if (res === 1) {
+        emptyCount++;
+      } else {
+        puzzle[idx] = saved;
+      }
+    }
+
+    return {
+      solution: solution,
+      givens: puzzle,
+      actualEmpty: emptyCount
+    };
+  }
+
+  var genToken = 0;
+
+  function generatePuzzleAsync(lvCfg, onProgress, onDone) {
+    var myToken = ++genToken;
+    var startTime = Date.now();
+    var deadline = startTime + lvCfg.budgetMs;
+    var best = null;
+    var attempt = 0;
+
+    function step() {
+      if (myToken !== genToken) return;
+      try {
+        attempt++;
+        var res = buildPuzzleAttempt(lvCfg.targetEmpty, deadline);
+        if (!best || res.actualEmpty > best.actualEmpty) {
+          best = res;
+        }
+        if (onProgress) {
+          onProgress('空き ' + best.actualEmpty + ' / 目標 ' + lvCfg.targetEmpty + '（試行 ' + attempt + '）');
+        }
+        if (best.actualEmpty >= lvCfg.targetEmpty || Date.now() >= deadline || attempt >= 8) {
+          onDone(best);
+        } else {
+          setTimeout(step, 0);
+        }
+      } catch (err) {
+        showErrorBanner('盤面生成エラー: ' + (err && err.message ? err.message : String(err)));
+        onDone(best || {
+          solution: FALLBACK_SOLUTION.slice(),
+          givens: FALLBACK_GIVENS.slice(),
+          actualEmpty: FALLBACK_GIVENS.filter(function(v) { return v === 0; }).length
+        });
+      }
+    }
+
+    setTimeout(step, 0);
+  }
+
+  /* ---------- Sound Manager (Web Audio API with try/catch) ---------- */
+  var SoundFX = (function() {
+    var ctx = null;
+    function ensureCtx() {
+      if (!state.soundOn) return null;
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        if (!ctx) ctx = new AC();
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(function() {});
+        }
+        return ctx;
+      } catch (err) {
+        return null;
+      }
+    }
+    function tone(freq, dur, type, gainVal) {
+      var c = ensureCtx();
+      if (!c) return;
+      try {
+        var osc = c.createOscillator();
+        var g = c.createGain();
+        osc.type = type || 'sine';
+        osc.frequency.setValueAtTime(freq, c.currentTime);
+        g.gain.setValueAtTime(gainVal || 0.05, c.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
+        osc.connect(g);
+        g.connect(c.destination);
+        osc.start();
+        osc.stop(c.currentTime + dur + 0.02);
+      } catch (err) { /* ignore */ }
+    }
+    return {
+      tap: function() { tone(520, 0.045, 'sine', 0.035); },
+      memo: function() { tone(680, 0.04, 'triangle', 0.025); },
+      error: function() { tone(190, 0.14, 'sawtooth', 0.04); },
+      erase: function() { tone(320, 0.05, 'triangle', 0.025); },
+      hint: function() {
+        tone(660, 0.09, 'sine', 0.045);
+        setTimeout(function() { tone(880, 0.12, 'sine', 0.045); }, 80);
+      },
+      clear: function() {
+        var notes = [523.25, 659.25, 783.99, 1046.5];
+        for (var i = 0; i < notes.length; i++) {
+          (function(f, d) {
+            setTimeout(function() { tone(f, 0.22, 'sine', 0.05); }, d);
+          })(notes[i], i * 110);
+        }
+      }
+    };
+  })();
+
+  /* ---------- Confetti (safe canvas animation) ---------- */
+  var confettiAnimId = null;
+  function launchConfetti() {
+    try {
+      var canvas = document.getElementById('confettiCanvas');
+      if (!canvas || !canvas.getContext) return;
+      var ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      var w = canvas.width = window.innerWidth || 400;
+      var h = canvas.height = window.innerHeight || 700;
+      var colors = ['#1E3A8A', '#1D4ED8', '#D97706', '#0F766E', '#DC2626', '#64748B'];
+      var parts = [];
+      for (var i = 0; i < 85; i++) {
+        parts.push({
+          x: Math.random() * w,
+          y: -15 - Math.random() * 140,
+          vx: (Math.random() - 0.5) * 3.5,
+          vy: 2.5 + Math.random() * 3.5,
+          size: 5 + Math.random() * 6,
+          color: colors[i % colors.length],
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.2
+        });
+      }
+      var frames = 0;
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      function tick() {
+        frames++;
+        ctx.clearRect(0, 0, w, h);
+        for (var i = 0; i < parts.length; i++) {
+          var p = parts[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vr;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        }
+        if (frames < 170) {
+          confettiAnimId = requestAnimationFrame(tick);
+        } else {
+          ctx.clearRect(0, 0, w, h);
+          confettiAnimId = null;
+        }
+      }
+      confettiAnimId = requestAnimationFrame(tick);
+    } catch (err) { /* ignore */ }
+  }
+
+  /* ---------- App State ---------- */
+  var state = {
+    level: 1,
+    targetEmpty: 30,
+    actualEmpty: 30,
+    givens: new Array(81).fill(0),
+    solution: new Array(81).fill(0),
+    board: new Array(81).fill(0),
+    notes: new Array(81).fill(0),
+    hinted: new Array(81).fill(0),
+    selected: -1,
+    mistakes: 0,
+    hints: 0,
+    elapsed: 0,
+    paused: false,
+    completed: false,
+    memoMode: false,
+    showErrors: true,
+    soundOn: false,
+    generating: false,
+    history: []
+  };
+
+  var stats = {};
+  for (var lvIdx = 1; lvIdx <= 10; lvIdx++) {
+    stats[lvIdx] = { clears: 0, best: null };
+  }
+
+  // Save metadata tracking:
+  // prevSuspendedAt holds the timestamp loaded from storage at startup so reopening always proves persistence.
+  var prevSuspendedAt = null;
+  var prevSuspendedReason = '';
+  var latestSavedAt = null;
+  var latestSavedReason = '';
+  var lastManualTestResult = '未実行';
+
+  /* ---------- DOM References ---------- */
+  var el = {};
+  function cacheElements() {
+    var ids = [
+      'levelBadge','timerPill','mistakePill','saveStatusBtn','saveMetaRow',
+      'prevSuspendedText','latestSavedText',
+      'btnLevel','btnNew','btnPause','btnErrorToggle','btnSoundToggle','btnHelp',
+      'boardGrid','pauseOverlay','pauseSavedSub','btnResume','genOverlay','genOverlaySub',
+      'btnUndo','btnErase','btnMemo','memoSub','btnHint','hintSub','keypadRow',
+      'levelModal','levelList','btnCloseLevel',
+      'helpModal','btnCloseHelp',
+      'confirmModal','confirmTitle','confirmMessage','btnConfirmCancel','btnConfirmOk',
+      'clearModal','clearTitle','clearSub','clearTime','clearMistakes','clearHints','clearBestNote','btnClearLevel','btnClearNew',
+      'diagModal','diagAvailable','diagError','diagPrev','diagLatest','diagOrigin','diagTest','btnDiagTest','btnDiagClear','btnCloseDiag'
+    ];
+    for (var i = 0; i < ids.length; i++) {
+      el[ids[i]] = document.getElementById(ids[i]);
+    }
+  }
+
+  var cellEls = [];
+  var keyEls = [];
+  var keyRemEls = [];
+
+  function buildBoardDOM() {
+    el.boardGrid.innerHTML = '';
+    cellEls = [];
+    for (var i = 0; i < 81; i++) {
+      var cell = document.createElement('div');
+      cell.className = 'cell';
+      cell.setAttribute('role', 'gridcell');
+      cell.dataset.idx = String(i);
+      cell.dataset.row = String(ROW_OF[i]);
+      cell.dataset.col = String(COL_OF[i]);
+      cell.addEventListener('click', (function(index) {
+        return function() { onCellTap(index); };
+      })(i));
+      el.boardGrid.appendChild(cell);
+      cellEls.push(cell);
+    }
+  }
+
+  function buildKeypadDOM() {
+    el.keypadRow.innerHTML = '';
+    keyEls = [];
+    keyRemEls = [];
+    for (var d = 1; d <= 9; d++) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'key-btn';
+      btn.dataset.num = String(d);
+      var numSpan = document.createElement('span');
+      numSpan.className = 'key-digit';
+      numSpan.textContent = String(d);
+      var remSpan = document.createElement('span');
+      remSpan.className = 'key-rem';
+      remSpan.textContent = '残9';
+      btn.appendChild(numSpan);
+      btn.appendChild(remSpan);
+      btn.addEventListener('click', (function(digit) {
+        return function() { onDigitTap(digit); };
+      })(d));
+      el.keypadRow.appendChild(btn);
+      keyEls.push(btn);
+      keyRemEls.push(remSpan);
+    }
+  }
+
+  /* ---------- Storage Load / Save ---------- */
+  function loadSettings() {
+    var raw = SafeStorage.getItem(STORAGE_KEYS.settings);
+    if (!raw) return;
+    try {
+      var obj = JSON.parse(raw);
+      if (typeof obj.showErrors === 'boolean') state.showErrors = obj.showErrors;
+      if (typeof obj.soundOn === 'boolean') state.soundOn = obj.soundOn;
+    } catch (err) { /* ignore corrupt */ }
+  }
+
+  function saveSettings() {
+    try {
+      SafeStorage.setItem(STORAGE_KEYS.settings, JSON.stringify({
+        showErrors: state.showErrors,
+        soundOn: state.soundOn
+      }));
+    } catch (err) { /* ignore */ }
+    updateSaveUI();
+  }
+
+  function loadStats() {
+    var raw = SafeStorage.getItem(STORAGE_KEYS.stats);
+    if (!raw) return;
+    try {
+      var obj = JSON.parse(raw);
+      for (var lv = 1; lv <= 10; lv++) {
+        if (obj[lv] && typeof obj[lv] === 'object') {
+          stats[lv] = {
+            clears: Number(obj[lv].clears) || 0,
+            best: (obj[lv].best !== null && obj[lv].best !== undefined && isFinite(Number(obj[lv].best)))
+              ? Number(obj[lv].best) : null
+          };
+        }
+      }
+    } catch (err) { /* ignore corrupt */ }
+  }
+
+  function saveStats() {
+    try {
+      SafeStorage.setItem(STORAGE_KEYS.stats, JSON.stringify(stats));
+    } catch (err) { /* ignore */ }
+    updateSaveUI();
+  }
+
+  function isValidArray81(a) {
+    return Array.isArray(a) && a.length === 81;
+  }
+
+  function loadGameState() {
+    var raw = SafeStorage.getItem(STORAGE_KEYS.state);
+    if (!raw) return false;
+    try {
+      var data = JSON.parse(raw);
+      if (!data || !isValidArray81(data.givens) || !isValidArray81(data.solution) || !isValidArray81(data.board)) {
+        return false;
+      }
+      state.level = Math.min(10, Math.max(1, Number(data.level) || 1));
+      var cfg = getLevelCfg(state.level);
+      state.targetEmpty = Number(data.targetEmpty) || cfg.targetEmpty;
+      state.givens = data.givens.map(function(v) { return Number(v) || 0; });
+      state.solution = data.solution.map(function(v) { return Number(v) || 0; });
+      state.board = data.board.map(function(v) { return Number(v) || 0; });
+      state.notes = isValidArray81(data.notes) ? data.notes.map(function(v) { return Number(v) || 0; }) : new Array(81).fill(0);
+      state.hinted = isValidArray81(data.hinted) ? data.hinted.map(function(v) { return Number(v) || 0; }) : new Array(81).fill(0);
+      state.actualEmpty = state.givens.filter(function(v) { return v === 0; }).length;
+      state.selected = (typeof data.selected === 'number' && data.selected >= 0 && data.selected < 81) ? data.selected : -1;
+      state.mistakes = Math.max(0, Number(data.mistakes) || 0);
+      state.hints = Math.max(0, Number(data.hints) || 0);
+      state.elapsed = Math.max(0, Number(data.elapsed) || 0);
+      state.paused = Boolean(data.paused);
+      state.completed = Boolean(data.completed);
+      state.history = Array.isArray(data.history) ? data.history.slice(-150) : [];
+
+      if (data.savedAt && isFinite(Number(data.savedAt))) {
+        prevSuspendedAt = Number(data.savedAt);
+        prevSuspendedReason = typeof data.savedReason === 'string' ? data.savedReason : '中断';
+      }
+      return true;
+    } catch (err) {
+      return false;
+    }
+  }
+
+  function saveGameState(reason) {
+    if (state.generating) return false;
+    var now = Date.now();
+    var payload = {
+      version: 2,
+      level: state.level,
+      targetEmpty: state.targetEmpty,
+      actualEmpty: state.actualEmpty,
+      givens: state.givens,
+      solution: state.solution,
+      board: state.board,
+      notes: state.notes,
+      hinted: state.hinted,
+      selected: state.selected,
+      mistakes: state.mistakes,
+      hints: state.hints,
+      elapsed: state.elapsed,
+      paused: state.paused,
+      completed: state.completed,
+      history: state.history.slice(-150),
+      savedAt: now,
+      savedReason: reason || '操作'
+    };
+    var ok = false;
+    try {
+      ok = SafeStorage.setItem(STORAGE_KEYS.state, JSON.stringify(payload));
+    } catch (err) {
+      ok = false;
+    }
+    latestSavedAt = now;
+    latestSavedReason = ok ? (reason || '操作') : 'メモリのみ';
+    updateSaveUI();
+    return ok;
+  }
+
+  /* ---------- UI Rendering ---------- */
+  function updateSaveUI() {
+    var avail = SafeStorage.isAvailable();
+    if (avail) {
+      el.saveStatusBtn.textContent = '保存：有効';
+      el.saveStatusBtn.className = 'save-pill ok';
+      if (prevSuspendedAt) {
+        el.prevSuspendedText.textContent = '前回中断：' + formatDateTime(prevSuspendedAt);
+      } else {
+        el.prevSuspendedText.textContent = '前回中断：なし（初回）';
+      }
+      if (latestSavedAt) {
+        el.latestSavedText.textContent = '保存済：' + formatShortTime(latestSavedAt);
+      } else {
+        el.latestSavedText.textContent = '保存済：--:--:--';
+      }
+    } else {
+      el.saveStatusBtn.textContent = '保存：不可';
+      el.saveStatusBtn.className = 'save-pill fail';
+      el.prevSuspendedText.textContent = '前回中断：利用不可（一時メモリ）';
+      if (latestSavedAt) {
+        el.latestSavedText.textContent = '仮保存：' + formatShortTime(latestSavedAt);
+      } else {
+        el.latestSavedText.textContent = '仮保存：--:--:--';
+      }
+    }
+  }
+
+  function renderHeader() {
+    var cfg = getLevelCfg(state.level);
+    var givenCount = 81 - state.actualEmpty;
+    el.levelBadge.textContent = 'Lv.' + cfg.lv + ' ' + cfg.name + ' 空き' + state.actualEmpty + ' / 初期' + givenCount;
+    el.timerPill.textContent = '経過時間 ' + formatDuration(state.elapsed);
+    el.mistakePill.textContent = '誤り ' + state.mistakes;
+
+    el.btnErrorToggle.textContent = '誤り表示：' + (state.showErrors ? 'ON' : 'OFF');
+    el.btnErrorToggle.classList.toggle('active', state.showErrors);
+
+    el.btnSoundToggle.textContent = '効果音：' + (state.soundOn ? 'ON' : 'OFF');
+    el.btnSoundToggle.classList.toggle('active', state.soundOn);
+
+    el.btnPause.textContent = state.paused ? '再開' : '一時停止';
+    el.btnPause.classList.toggle('active', state.paused);
+
+    el.btnMemo.classList.toggle('on', state.memoMode);
+    el.memoSub.textContent = state.memoMode ? 'ON' : 'OFF';
+    el.hintSub.textContent = state.hints + '回';
+    el.btnUndo.disabled = state.history.length === 0 || state.paused || state.completed || state.generating;
+    el.btnErase.disabled = state.paused || state.completed || state.generating;
+    el.btnHint.disabled = state.paused || state.completed || state.generating;
+
+    el.pauseOverlay.classList.toggle('show', state.paused && !state.generating);
+    if (state.paused && latestSavedAt) {
+      el.pauseSavedSub.textContent = SafeStorage.isAvailable()
+        ? '保存日時：' + formatDateTime(latestSavedAt)
+        : '保存領域が利用不可のため一時メモリのみ保持しています。';
+    }
+    el.genOverlay.classList.toggle('show', state.generating);
+    updateSaveUI();
+  }
+
+  function renderBoard() {
+    var sel = state.selected;
+    var selR = sel >= 0 ? ROW_OF[sel] : -1;
+    var selC = sel >= 0 ? COL_OF[sel] : -1;
+    var selB = sel >= 0 ? BOX_OF[sel] : -1;
+    var selVal = sel >= 0 ? state.board[sel] : 0;
+
+    var counts = [0,0,0,0,0,0,0,0,0,0];
+
+    for (var i = 0; i < 81; i++) {
+      var val = state.board[i];
+      if (val >= 1 && val <= 9) counts[val]++;
+
+      var cell = cellEls[i];
+      var cls = 'cell';
+
+      if (sel >= 0) {
+        if (i === sel) {
+          cls += ' selected';
+        } else if (selVal > 0 && val === selVal) {
+          cls += ' same';
+        } else if (ROW_OF[i] === selR || COL_OF[i] === selC || BOX_OF[i] === selB) {
+          cls += ' peer';
+        }
+      }
+
+      if (val > 0) {
+        if (state.givens[i] > 0) {
+          cls += ' given';
+        } else if (state.hinted[i] > 0) {
+          cls += ' hinted';
+        } else {
+          cls += ' user';
+        }
+        if (state.showErrors && state.givens[i] === 0 && val !== state.solution[i]) {
+          cls += ' error';
+        }
+        cell.className = cls;
+        cell.textContent = String(val);
+      } else {
+        cell.className = cls;
+        var mask = state.notes[i];
+        if (mask) {
+          var ng = document.createElement('div');
+          ng.className = 'notes-grid';
+          for (var d = 1; d <= 9; d++) {
+            var ns = document.createElement('span');
+            ns.className = 'note-num' + ((selVal === d && (mask & (1 << (d - 1)))) ? ' highlight' : '');
+            ns.textContent = (mask & (1 << (d - 1))) ? String(d) : '';
+            ng.appendChild(ns);
+          }
+          cell.textContent = '';
+          cell.appendChild(ng);
+        } else {
+          cell.textContent = '';
+        }
+      }
+    }
+
+    for (var n = 1; n <= 9; n++) {
+      var rem = 9 - counts[n];
+      var remText = rem > 0 ? '残' + rem : (rem === 0 ? '残0' : '過' + Math.abs(rem));
+      keyRemEls[n - 1].textContent = remText;
+      keyEls[n - 1].classList.toggle('done', rem === 0);
+      keyEls[n - 1].classList.toggle('active-num', selVal === n);
+    }
+  }
+
+  function renderAll() {
+    renderHeader();
+    renderBoard();
+  }
+
+  /* ---------- Game Logic ---------- */
+  function pushHistory() {
+    state.history.push({
+      board: state.board.slice(),
+      notes: state.notes.slice(),
+      hinted: state.hinted.slice()
+    });
+    if (state.history.length > 150) {
+      state.history.shift();
+    }
+  }
+
+  function clearPeerNotes(cellIdx, digit) {
+    var bit = 1 << (digit - 1);
+    var r = ROW_OF[cellIdx], c = COL_OF[cellIdx], b = BOX_OF[cellIdx];
+    for (var i = 0; i < 81; i++) {
+      if (state.notes[i] && (ROW_OF[i] === r || COL_OF[i] === c || BOX_OF[i] === b)) {
+        state.notes[i] &= ~bit;
+      }
+    }
+  }
+
+  function checkCompletion() {
+    for (var i = 0; i < 81; i++) {
+      if (state.board[i] === 0 || state.board[i] !== state.solution[i]) return false;
+    }
+    state.completed = true;
+    state.paused = false;
+
+    var lv = state.level;
+    var rec = stats[lv] || { clears: 0, best: null };
+    rec.clears = (rec.clears || 0) + 1;
+    var isBest = false;
+    if (rec.best === null || state.elapsed < rec.best) {
+      rec.best = state.elapsed;
+      isBest = true;
+    }
+    stats[lv] = rec;
+    saveStats();
+    saveGameState('完了');
+    renderAll();
+
+    SoundFX.clear();
+    launchConfetti();
+
+    var cfg = getLevelCfg(lv);
+    el.clearSub.textContent = 'Lv.' + cfg.lv + ' ' + cfg.name + '（空き' + state.actualEmpty + ' / 初期' + (81 - state.actualEmpty) + '）';
+    el.clearTime.textContent = formatDuration(state.elapsed);
+    el.clearMistakes.textContent = String(state.mistakes);
+    el.clearHints.textContent = state.hints + '回';
+    el.clearBestNote.textContent = isBest
+      ? '最短記録を更新しました（達成回数 ' + rec.clears + '回）'
+      : 'これまでの最短：' + formatDuration(rec.best) + '（達成回数 ' + rec.clears + '回）';
+    openModal(el.clearModal);
+    return true;
+  }
+
+  function onCellTap(idx) {
+    if (state.paused || state.generating) return;
+    state.selected = idx;
+    SoundFX.tap();
+    renderBoard();
+    // Save selection silently? Avoid extra churn, selection is saved on next move/leave.
+  }
+
+  function onDigitTap(digit) {
+    if (state.paused || state.completed || state.generating) return;
+    var idx = state.selected;
+    if (idx < 0 || idx >= 81) return;
+    if (state.givens[idx] > 0) return;
+
+    if (state.memoMode) {
+      if (state.board[idx] !== 0) return;
+      pushHistory();
+      var bit = 1 << (digit - 1);
+      state.notes[idx] ^= bit;
+      SoundFX.memo();
+      saveGameState('操作');
+      renderAll();
+      return;
+    }
+
+    if (state.board[idx] === digit) {
+      // Tapping same digit again toggles off
+      pushHistory();
+      state.board[idx] = 0;
+      state.hinted[idx] = 0;
+      SoundFX.erase();
+      saveGameState('操作');
+      renderAll();
+      return;
+    }
+
+    pushHistory();
+    state.board[idx] = digit;
+    state.notes[idx] = 0;
+    state.hinted[idx] = 0;
+
+    var isWrong = digit !== state.solution[idx];
+    if (isWrong) {
+      state.mistakes++;
+      SoundFX.error();
+    } else {
+      clearPeerNotes(idx, digit);
+      SoundFX.tap();
+    }
+
+    saveGameState('操作');
+    renderAll();
+    if (!isWrong) {
+      checkCompletion();
+    }
+  }
+
+  function onErase() {
+    if (state.paused || state.completed || state.generating) return;
+    var idx = state.selected;
+    if (idx < 0 || state.givens[idx] > 0) return;
+    if (state.board[idx] === 0 && state.notes[idx] === 0) return;
+    pushHistory();
+    state.board[idx] = 0;
+    state.notes[idx] = 0;
+    state.hinted[idx] = 0;
+    SoundFX.erase();
+    saveGameState('操作');
+    renderAll();
+  }
+
+  function onUndo() {
+    if (state.paused || state.completed || state.generating) return;
+    if (state.history.length === 0) return;
+    var prev = state.history.pop();
+    state.board = prev.board;
+    state.notes = prev.notes;
+    state.hinted = prev.hinted;
+    SoundFX.erase();
+    saveGameState('操作');
+    renderAll();
+  }
+
+  function onHint() {
+    if (state.paused || state.completed || state.generating) return;
+    var target = state.selected;
+    if (target < 0 || state.givens[target] > 0 || state.board[target] === state.solution[target]) {
+      // Find first empty or incorrect cell
+      target = -1;
+      var candidates = [];
+      for (var i = 0; i < 81; i++) {
+        if (state.givens[i] === 0 && state.board[i] !== state.solution[i]) {
+          candidates.push(i);
+        }
+      }
+      if (candidates.length === 0) return;
+      target = candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
+    pushHistory();
+    var ans = state.solution[target];
+    state.selected = target;
+    state.board[target] = ans;
+    state.notes[target] = 0;
+    state.hinted[target] = 1;
+    state.hints++;
+    clearPeerNotes(target, ans);
+    SoundFX.hint();
+    saveGameState('操作');
+    renderAll();
+    checkCompletion();
+  }
+
+  function startNewGame(lv) {
+    var cfg = getLevelCfg(lv);
+    state.level = cfg.lv;
+    state.targetEmpty = cfg.targetEmpty;
+    state.generating = true;
+    state.paused = false;
+    state.completed = false;
+    el.genOverlaySub.textContent = 'Lv.' + cfg.lv + ' ' + cfg.name + ' の一意解を確認しています。';
+    renderHeader();
+
+    generatePuzzleAsync(cfg, function(progressText) {
+      el.genOverlaySub.textContent = progressText;
+    }, function(result) {
+      state.solution = result.solution;
+      state.givens = result.givens;
+      state.board = result.givens.slice();
+      state.notes = new Array(81).fill(0);
+      state.hinted = new Array(81).fill(0);
+      state.actualEmpty = result.actualEmpty;
+      state.selected = -1;
+      state.mistakes = 0;
+      state.hints = 0;
+      state.elapsed = 0;
+      state.history = [];
+      state.memoMode = false;
+      state.generating = false;
+      state.paused = false;
+      state.completed = false;
+      saveGameState('新規');
+      renderAll();
+    });
+  }
+
+  function hasProgress() {
+    if (state.completed) return false;
+    if (state.elapsed >= 5) return true;
+    for (var i = 0; i < 81; i++) {
+      if (state.givens[i] === 0 && (state.board[i] !== 0 || state.notes[i] !== 0)) return true;
+    }
+    return false;
+  }
+
+  /* ---------- Modals ---------- */
+  function openModal(modalEl) {
+    modalEl.classList.add('show');
+  }
+  function closeModal(modalEl) {
+    modalEl.classList.remove('show');
+  }
+
+  var confirmCallback = null;
+  function showConfirm(title, message, okLabel, onOk) {
+    el.confirmTitle.textContent = title;
+    el.confirmMessage.textContent = message;
+    el.btnConfirmOk.textContent = okLabel || '実行';
+    confirmCallback = onOk || null;
+    openModal(el.confirmModal);
+  }
+
+  function buildLevelListUI() {
+    el.levelList.innerHTML = '';
+    for (var i = 0; i < LEVELS.length; i++) {
+      var cfg = LEVELS[i];
+      var rec = stats[cfg.lv] || { clears: 0, best: null };
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'level-item' + (cfg.lv === state.level ? ' current' : '');
+
+      var head = document.createElement('div');
+      head.className = 'level-item-head';
+      head.innerHTML = '<span>Lv.' + cfg.lv + ' ' + cfg.name + '</span><span style="font-size:11px;color:var(--ink-muted);">空' + cfg.targetEmpty + '</span>';
+
+      var sub = document.createElement('div');
+      sub.className = 'level-item-sub';
+      var bestStr = rec.best !== null ? formatDuration(rec.best) : '--:--';
+      sub.textContent = '達成 ' + rec.clears + '回 ｜ 最短 ' + bestStr;
+
+      btn.appendChild(head);
+      btn.appendChild(sub);
+      btn.addEventListener('click', (function(targetLv) {
+        return function() {
+          closeModal(el.levelModal);
+          if (hasProgress()) {
+            showConfirm('新規盤面の作成', '現在の対局を破棄して Lv.' + targetLv + ' を開始しますか？', '開始する', function() {
+              startNewGame(targetLv);
+            });
+          } else {
+            startNewGame(targetLv);
+          }
+        };
+      })(cfg.lv));
+      el.levelList.appendChild(btn);
+    }
+  }
+
+  function openDiagModal() {
+    var avail = SafeStorage.isAvailable();
+    el.diagAvailable.textContent = avail ? '有効（localStorage 使用中）' : '不可（一時メモリ代替中）';
+    el.diagAvailable.style.color = avail ? 'var(--ok)' : 'var(--err)';
+    el.diagAvailable.style.fontWeight = '700';
+
+    var err = SafeStorage.getLastError();
+    el.diagError.textContent = err ? err : 'なし';
+
+    if (prevSuspendedAt) {
+      el.diagPrev.textContent = formatDateTime(prevSuspendedAt) + (prevSuspendedReason ? '（' + prevSuspendedReason + '）' : '');
+    } else if (avail) {
+      el.diagPrev.textContent = 'なし（この環境での初回起動）';
+    } else {
+      el.diagPrev.textContent = '利用不可';
+    }
+
+    if (latestSavedAt) {
+      el.diagLatest.textContent = formatDateTime(latestSavedAt) + (latestSavedReason ? '（' + latestSavedReason + '）' : '');
+    } else {
+      el.diagLatest.textContent = '未実行';
+    }
+
+    var originStr = '-';
+    try {
+      originStr = window.location ? (window.location.origin || window.location.protocol) : '-';
+    } catch (e) {
+      originStr = '取得不可';
+    }
+    el.diagOrigin.textContent = originStr;
+    el.diagTest.textContent = lastManualTestResult;
+    openModal(el.diagModal);
+  }
+
+  /* ---------- Event Wiring ---------- */
+  function bindEvents() {
+    el.btnLevel.addEventListener('click', function() {
+      if (state.generating) return;
+      buildLevelListUI();
+      openModal(el.levelModal);
+    });
+    el.btnCloseLevel.addEventListener('click', function() { closeModal(el.levelModal); });
+
+    el.btnNew.addEventListener('click', function() {
+      if (state.generating) return;
+      if (hasProgress()) {
+        showConfirm('新規開始', '現在の盤面を破棄し、同じ難易度（Lv.' + state.level + '）で新しい問題を作成しますか？', '新規開始', function() {
+          startNewGame(state.level);
+        });
+      } else {
+        startNewGame(state.level);
+      }
+    });
+
+    el.btnPause.addEventListener('click', function() {
+      if (state.generating || state.completed) return;
+      state.paused = !state.paused;
+      saveGameState(state.paused ? '一時停止' : '再開');
+      renderHeader();
+    });
+
+    el.btnResume.addEventListener('click', function() {
+      state.paused = false;
+      saveGameState('再開');
+      renderHeader();
+    });
+
+    el.btnErrorToggle.addEventListener('click', function() {
+      state.showErrors = !state.showErrors;
+      saveSettings();
+      renderAll();
+    });
+
+    el.btnSoundToggle.addEventListener('click', function() {
+      state.soundOn = !state.soundOn;
+      saveSettings();
+      renderHeader();
+      if (state.soundOn) SoundFX.tap();
+    });
+
+    el.btnHelp.addEventListener('click', function() { openModal(el.helpModal); });
+    el.btnCloseHelp.addEventListener('click', function() { closeModal(el.helpModal); });
+
+    el.saveStatusBtn.addEventListener('click', openDiagModal);
+    el.saveMetaRow.addEventListener('click', openDiagModal);
+    el.saveMetaRow.addEventListener('keydown', function(ev) {
+      if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        openDiagModal();
+      }
+    });
+    el.btnCloseDiag.addEventListener('click', function() { closeModal(el.diagModal); });
+
+    el.btnDiagTest.addEventListener('click', function() {
+      var ok = SafeStorage.reprobe();
+      if (ok) {
+        var saved = saveGameState('診断テスト');
+        lastManualTestResult = saved
+          ? '成功（' + formatShortTime(Date.now()) + ' 書込確認済）'
+          : '一部失敗（' + (SafeStorage.getLastError() || '書込エラー') + '）';
+      } else {
+        lastManualTestResult = '失敗（' + (SafeStorage.getLastError() || '利用不可') + '）';
+      }
+      updateSaveUI();
+      openDiagModal();
+    });
+
+    el.btnDiagClear.addEventListener('click', function() {
+      closeModal(el.diagModal);
+      showConfirm('保存データ消去', '中断データ・達成記録・設定をすべて消去して新規開始しますか？', '消去する', function() {
+        SafeStorage.removeItem(STORAGE_KEYS.state);
+        SafeStorage.removeItem(STORAGE_KEYS.stats);
+        SafeStorage.removeItem(STORAGE_KEYS.settings);
+        for (var lv = 1; lv <= 10; lv++) {
+          stats[lv] = { clears: 0, best: null };
+        }
+        prevSuspendedAt = null;
+        prevSuspendedReason = '';
+        latestSavedAt = null;
+        latestSavedReason = '';
+        state.showErrors = true;
+        state.soundOn = false;
+        startNewGame(state.level);
+      });
+    });
+
+    el.btnConfirmCancel.addEventListener('click', function() {
+      confirmCallback = null;
+      closeModal(el.confirmModal);
+    });
+    el.btnConfirmOk.addEventListener('click', function() {
+      var cb = confirmCallback;
+      confirmCallback = null;
+      closeModal(el.confirmModal);
+      if (cb) cb();
+    });
+
+    el.btnClearLevel.addEventListener('click', function() {
+      closeModal(el.clearModal);
+      buildLevelListUI();
+      openModal(el.levelModal);
+    });
+    el.btnClearNew.addEventListener('click', function() {
+      closeModal(el.clearModal);
+      startNewGame(state.level);
+    });
+
+    el.btnUndo.addEventListener('click', onUndo);
+    el.btnErase.addEventListener('click', onErase);
+    el.btnMemo.addEventListener('click', function() {
+      state.memoMode = !state.memoMode;
+      SoundFX.tap();
+      renderHeader();
+    });
+    el.btnHint.addEventListener('click', onHint);
+
+    // Backdrop tap closes modals
+    [el.levelModal, el.helpModal, el.diagModal, el.confirmModal].forEach(function(m) {
+      m.addEventListener('click', function(ev) {
+        if (ev.target === m) closeModal(m);
+      });
+    });
+
+    // Keyboard support
+    document.addEventListener('keydown', function(ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.altKey) {
+        if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'z') {
+          ev.preventDefault();
+          onUndo();
+        }
+        return;
+      }
+      var k = ev.key;
+      if (k >= '1' && k <= '9') {
+        onDigitTap(Number(k));
+      } else if (k === 'Backspace' || k === 'Delete' || k === '0') {
+        onErase();
+      } else if (k === 'm' || k === 'M' || k === 'n' || k === 'N') {
+        state.memoMode = !state.memoMode;
+        renderHeader();
+      } else if (k === 'h' || k === 'H') {
+        onHint();
+      } else if (k === 'p' || k === 'P') {
+        if (!state.generating && !state.completed) {
+          state.paused = !state.paused;
+          saveGameState(state.paused ? '一時停止' : '再開');
+          renderHeader();
+        }
+      } else if (k === 'ArrowUp' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowRight') {
+        if (state.paused || state.generating) return;
+        ev.preventDefault();
+        var s = state.selected < 0 ? 40 : state.selected;
+        var r = ROW_OF[s], c = COL_OF[s];
+        if (k === 'ArrowUp') r = (r + 8) % 9;
+        if (k === 'ArrowDown') r = (r + 1) % 9;
+        if (k === 'ArrowLeft') c = (c + 8) % 9;
+        if (k === 'ArrowRight') c = (c + 1) % 9;
+        state.selected = r * 9 + c;
+        renderBoard();
+      }
+    });
+
+    // Save when leaving / backgrounding page
+    document.addEventListener('visibilitychange', function() {
+      if (document.visibilityState === 'hidden' && !state.generating && !state.completed) {
+        saveGameState('中断');
+      }
+    });
+    window.addEventListener('pagehide', function() {
+      if (!state.generating && !state.completed) {
+        saveGameState('中断');
+      }
+    });
+    window.addEventListener('beforeunload', function() {
+      if (!state.generating && !state.completed) {
+        saveGameState('中断');
+      }
+    });
+  }
+
+  /* ---------- Timer & Periodic Auto-Save ---------- */
+  var tickCount = 0;
+  function startTimer() {
+    setInterval(function() {
+      if (state.paused || state.completed || state.generating) return;
+      if (document.visibilityState === 'hidden') return;
+      state.elapsed++;
+      el.timerPill.textContent = '経過時間 ' + formatDuration(state.elapsed);
+      tickCount++;
+      if (tickCount % 15 === 0) {
+        saveGameState('自動');
+      }
+    }, 1000);
+  }
+
+  /* ---------- Bootstrap ---------- */
+  function init() {
+    try {
+      cacheElements();
+      buildBoardDOM();
+      buildKeypadDOM();
+      bindEvents();
+
+      loadSettings();
+      loadStats();
+      var loaded = loadGameState();
+
+      if (loaded) {
+        renderAll();
+      } else {
+        // Render fallback immediately so the grid is never blank even if generation is delayed
+        state.solution = FALLBACK_SOLUTION.slice();
+        state.givens = FALLBACK_GIVENS.slice();
+        state.board = FALLBACK_GIVENS.slice();
+        state.actualEmpty = FALLBACK_GIVENS.filter(function(v) { return v === 0; }).length;
+        renderAll();
+        startNewGame(1);
+      }
+      startTimer();
+    } catch (err) {
+      showErrorBanner('初期化エラー: ' + (err && err.message ? err.message : String(err)));
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
